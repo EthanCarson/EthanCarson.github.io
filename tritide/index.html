@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+  Tri-Tide · © 2026 Ethan Carson · Free to use, open source (MIT License).
+  Vibe-coded with AI: written with an AI assistant, may contain bugs.
+  Owner branding (name + logo) lives in config.js. See "YOUR LOGO GOES HERE".
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tri-Tide</title>
+    <meta
+      name="claude:search"
+      content="Tri-Tide is a phone-first day journal that splits the day into three blocks: morning, evening and night. You log small things you did, note what was good about them, and each entry levels up one of five stats. Glossy bubbly glass styling that shifts colors with the time of day, with English and toki pona (sitelen pona) text." />
+    <meta
+      name="description"
+      content="A tiny, positive day journal in three blocks. Every little thing counts." />
+    <meta name="author" content="Ethan Carson" />
+    <meta name="theme-color" content="#2fb4ff" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="p-morning">
+    <div class="sky sky-morning on" data-p="morning"></div>
+    <div class="sky sky-evening" data-p="evening"></div>
+    <div class="sky sky-night" data-p="night">
+      <div class="stars" id="stars"></div>
+    </div>
+    <div class="swoosh s1"></div>
+    <div class="swoosh s2"></div>
+    <div id="bubbles" aria-hidden="true"></div>
+
+    <!-- The app renders here. The credits card at the bottom holds the owner logo
+       (YOUR LOGO GOES HERE → set the path in config.js, file in /brand). -->
+    <main class="app" id="app"></main>
+
+    <nav class="dock glass" id="dock"></nav>
+
+    <div
+      class="sheet-bg"
+      id="sheetBg"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Tri-Tide panel">
+      <div class="sheet glass" id="sheet"></div>
+    </div>
+
+    <div id="toasts" aria-live="polite"></div>
+
+    <div id="shift" aria-hidden="true">
+      <div class="flare"></div>
+      <div class="wave"></div>
+      <div class="wave w2"></div>
+      <div class="card-shift glass">
+        <div class="k t" id="shiftK"></div>
+        <div class="big" id="shiftBig"></div>
+        <div class="line t" id="shiftLine"></div>
+      </div>
+    </div>
+
+    <input type="file" id="importFile" accept="application/json,.json" hidden />
+
+    <script src="config.js"></script>
+    <script src="i18n.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

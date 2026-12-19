@@ -1,0 +1,20 @@
+{
+  "name": "tritide-lint",
+  "private": true,
+  "description": "Development checks for Tri-Tide (not needed to run the app).",
+  "scripts": {
+    "lint": "npm run lint:js && npm run lint:html && npm run lint:css && npm run check:i18n",
+    "lint:js": "cd ../.. && tools/lint/node_modules/.bin/eslint -c tools/lint/eslint.config.js *.js",
+    "lint:html": "html-validate -c .htmlvalidate.json ../../index.html",
+    "lint:css": "stylelint --config .stylelintrc.json ../../style.css",
+    "check:i18n": "node check-i18n.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0",
+    "html-validate": "^9.0.0",
+    "stylelint": "^16.0.0",
+    "stylelint-config-recommended": "^14.0.0"
+  }
+}
